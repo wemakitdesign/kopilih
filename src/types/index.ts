@@ -48,6 +48,7 @@ export interface ShopSubmission {
 // Filter state for the home feed
 export interface ShopFilters {
   city?: string
+  area?: string
   vibe?: VibeTag
 }
 
