@@ -1,6 +1,7 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Playfair_Display } from 'next/font/google'
+import { AuthProvider } from '@/context/AuthContext'
 import './globals.css'
 
 const dmSans = DM_Sans({
@@ -19,8 +20,8 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Kopilih — Temukan Kafe Terbaik di Indonesia',
   description: 'Discover the best coffee shops in Indonesia, curated by vibe.',
-   icons: {
-    icon: '/kopilih-logo.svg',   // ← tambahkan ini
+  icons: {
+    icon: '/favicon.png',
   },
   openGraph: {
     title: 'Kopilih',
@@ -40,9 +41,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={`${dmSans.variable} ${playfair.variable}`}>
       <body className="bg-cream font-sans text-espresso-800 antialiased">
-        <main className="min-h-screen max-w-[430px] mx-auto relative">
-          {children}
-        </main>
+        <AuthProvider>
+          <main className="min-h-screen max-w-[430px] mx-auto relative">
+            {children}
+          </main>
+        </AuthProvider>
       </body>
     </html>
   )

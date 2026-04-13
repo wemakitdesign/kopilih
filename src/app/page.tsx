@@ -6,18 +6,20 @@ import { ShopCard } from '@/components/ui/ShopCard'
 import { HeroBanner } from '@/components/ui/HeroBanner'
 import { BottomNav } from '@/components/layout/BottomNav'
 import { FilterBar } from '@/components/ui/FilterBar'
+import { SearchBar } from '@/components/ui/SearchBar'
 import type { ShopFilters, VibeTag } from '@/types'
 import { CITIES, VIBE_OPTIONS } from '@/types'
 
 export const revalidate = 0
 
 interface PageProps {
-  searchParams: { city?: string; vibe?: string }
+  searchParams: { city?: string; area?: string; vibe?: string }
 }
 
 export default async function HomePage({ searchParams }: PageProps) {
   const filters: ShopFilters = {
     city: searchParams.city,
+    area: searchParams.area,
     vibe: searchParams.vibe as VibeTag | undefined,
   }
 
@@ -25,7 +27,7 @@ export default async function HomePage({ searchParams }: PageProps) {
   const featured = shops.filter(s => s.featured)
   const rest = shops.filter(s => !s.featured)
 
-  const hasFilters = filters.city || filters.vibe
+  const hasFilters = filters.city || filters.area || filters.vibe
   const showBanner = !hasFilters && featured.length > 0
 
   return (
@@ -41,12 +43,8 @@ export default async function HomePage({ searchParams }: PageProps) {
             height={40}
             priority
           />
-          <div className="w-9 h-9 rounded-full bg-cream-dark flex items-center justify-center border border-espresso-100">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2C1810" strokeWidth="1.5" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7"/>
-              <line x1="16.5" y1="16.5" x2="22" y2="22"/>
-            </svg>
-          </div>
+          {/* SearchBar replaces old search icon */}
+          <SearchBar />
         </div>
 
         <Suspense>
@@ -67,7 +65,11 @@ export default async function HomePage({ searchParams }: PageProps) {
           <div className="flex flex-col items-center justify-center h-64 gap-3 px-8 text-center">
             <span className="text-5xl">🔍</span>
             <p className="font-display text-lg text-espresso-700">Belum ada kafe</p>
-            <p className="text-sm text-espresso-400">Coba filter lain, atau jadilah yang pertama submit!</p>
+            <p className="text-sm text-espresso-400">
+              {filters.area
+                ? `Belum ada kafe di ${filters.area}`
+                : 'Coba filter lain, atau jadilah yang pertama submit!'}
+            </p>
           </div>
         ) : (
           <>
@@ -99,7 +101,7 @@ export default async function HomePage({ searchParams }: PageProps) {
 
             {showBanner && rest.length === 0 && (
               <p className="text-center text-sm text-espresso-400 py-8">
-                Belum ada kafe lain. <br/>Submit kafe favoritmu! ☕
+                Belum ada kafe lain. <br />Submit kafe favoritmu! ☕
               </p>
             )}
           </>
